@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAZY WhatsApp Link Generator — Prefilled Chat Links for Business</title>
+<meta name="description" content="Create a WhatsApp chat link with a prefilled message, plus ready-to-paste website button code. Runs in the browser.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="brand">RAZY</p>
+    <h1>WhatsApp Link Generator</h1>
+    <p class="sub">One link, message ready. Customers tap and the chat opens with your text already typed — no saving numbers, no blank chats.</p>
+  </div>
+</header>
+
+<main class="wrap grid">
+  <section class="card">
+    <h2>1. Your number</h2>
+    <label for="phone">WhatsApp number with country code</label>
+    <input id="phone" type="tel" inputmode="tel" placeholder="e.g. 91 98765 43210" autocomplete="tel">
+    <p class="hint">India: start with 91, no leading 0. Spaces and + are fine.</p>
+    <p id="phoneError" class="error" role="alert"></p>
+
+    <h2>2. Prefilled message</h2>
+    <div class="chips" id="templates">
+      <button type="button" data-template="general">General enquiry</button>
+      <button type="button" data-template="order">Order</button>
+      <button type="button" data-template="booking">Booking</button>
+      <button type="button" data-template="support">Support</button>
+    </div>
+    <textarea id="message" rows="4" placeholder="Hello! I would like to know more about your services."></textarea>
+    <p class="hint" id="stats"></p>
+
+    <h2>3. Button label (for website code)</h2>
+    <input id="label" type="text" value="Chat on WhatsApp" maxlength="40">
+  </section>
+
+  <section class="card result">
+    <h2>Your link</h2>
+    <p id="linkOut" class="link-out">Enter a valid number to generate your link.</p>
+    <div class="actions">
+      <button id="copyLink" type="button" class="primary">Copy link</button>
+      <a id="testLink" class="button ghost" href="#" target="_blank" rel="noopener">Test link</a>
+    </div>
+
+    <h2>Website button code</h2>
+    <p class="hint">Paste this HTML anywhere on your website — a green WhatsApp button appears.</p>
+    <textarea id="buttonCode" rows="5" readonly></textarea>
+    <div class="actions">
+      <button id="copyCode" type="button" class="primary">Copy button code</button>
+    </div>
+    <p id="toast" class="toast" role="status"></p>
+    <div class="preview">
+      <p class="hint">Button preview</p>
+      <span id="previewBtn"></span>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Built by Rishi Singh — building <strong>RAZY</strong> (websites, apps &amp; UI/UX). Nothing is uploaded; the link is created in your browser.</p>
+</footer>
+
+<script src="src/logic.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
